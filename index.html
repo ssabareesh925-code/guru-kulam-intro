@@ -3,54 +3,574 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GURUKULAM | Cinematic Presentation</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GURUKULAM | Heritage of Tamils</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #d6b36c;
+  --cream: #f1e7ce;
+  --green: #092117;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #030906;
+  color: var(--cream);
+  font-family: 'Cinzel', serif;
+}
+
+/* CINEMATIC BACKGROUND */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 50% 45%, #28452e 0%, #10291c 38%, #06140d 75%, #020604 100%);
+  animation: backgroundMove 18s ease-in-out infinite alternate;
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #000000b8, transparent 50%, #000000b8),
+    linear-gradient(0deg, #000000a8, transparent 50%, #000000a8);
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .18;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 3px, #c9a45b08 4px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 3px, #c9a45b08 4px);
+}
+
+@keyframes backgroundMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+/* ATMOSPHERE */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 180px 50px #000;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 15;
+  padding: 23px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d6b36c35;
+  background: #03090638;
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.brand span {
+  color: var(--cream);
+}
+
+.institute {
+  color: #d1c3a3;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.music-button {
+  background: transparent;
+  border: 1px solid #d6b36c75;
+  padding: 10px 15px;
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.music-button:hover {
+  background: #d6b36c;
+  color: #07140c;
+}
+
+/* SCENES */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 110px 7% 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.07);
+
+  transition:
+    opacity 1.3s ease,
+    transform 2.2s ease,
+    visibility 1.3s;
+}
+
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.scene-content {
+  width: 100%;
+  max-width: 1050px;
+}
+
+.scene.active .scene-content {
+  animation: cinematicReveal 1.6s ease both;
+}
+
+@keyframes cinematicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.eyebrow {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin-bottom: 28px;
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 105px);
+  font-weight: 500;
+  letter-spacing: 6px;
+}
+
+h2 {
+  color: var(--gold);
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.description {
+  max-width: 720px;
+  margin: 32px auto;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 2;
+  color: #d1c8b5;
+}
+
+.gold-text {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 20px;
+}
+
+.small-text {
+  font-size: 11px;
+  color: #c5b99f;
+  letter-spacing: 4px;
+}
+
+.tamil {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: clamp(40px, 7vw, 78px);
+  color: var(--gold);
+  margin: 20px 0;
+  text-shadow: 0 0 35px #d6b36c35;
+}
+
+.project-name {
+  font-size: clamp(45px, 10vw, 115px);
+  letter-spacing: 8px;
+  font-weight: 500;
+}
+
+.scene-number {
+  position: absolute;
+  bottom: 95px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+/* PROJECT PILLARS */
+
+.pillars {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.pillars div {
+  border: 1px solid #d6b36c65;
+  padding: 17px 25px;
+  font-family: 'Noto Serif Tamil', serif;
+  color: var(--gold);
+  background: #0b211644;
+}
+
+/* ACKNOWLEDGEMENTS */
+
+.credits {
+  max-width: 750px;
+  margin: 30px auto;
+}
+
+.credit-item {
+  padding: 18px;
+  border-bottom: 1px solid #d6b36c40;
+}
+
+.credit-item small {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 9px;
+}
+
+.credit-item h2 {
+  margin: 10px 0;
+  font-size: clamp(18px, 3vw, 27px);
+}
+
+/* TEAM */
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.member {
+  padding: 19px 10px;
+  border: 1px solid #d6b36c55;
+  background: #10271970;
+  transition: .4s;
+}
+
+.member:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+  background: #183a26;
+}
+
+.member h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.member small {
+  font-size: 10px;
+  color: var(--gold);
+}
+
+.member-number {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.developer {
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 2;
+  color: #c7b895;
+  margin-top: 25px;
+}
+
+/* BUTTONS */
+
+.launch-button {
+  display: inline-block;
+  margin: 28px 0;
+  padding: 20px 38px;
+  background: var(--gold);
+  color: #10150c;
+  border: 1px solid var(--gold);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.launch-button:hover {
+  background: var(--cream);
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #d6b36c45;
+}
+
+.footer {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b7a986;
+  margin-top: 20px;
+}
+
+/* PRESENTATION CONTROLS */
+
+.controls {
+  position: fixed;
+  z-index: 15;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.control-button {
+  background: transparent;
+  border: 1px solid #d6b36c65;
+  color: var(--gold);
+  padding: 9px 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.control-button:hover {
+  background: var(--gold);
+  color: #07140c;
+}
+
+.progress-track {
+  width: clamp(75px, 18vw, 220px);
+  height: 3px;
+  background: #ffffff30;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+}
+
+#counter {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+/* START SCREEN */
+
+.start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #020805f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.start-content h1 {
+  color: var(--gold);
+  margin: 20px 0;
+}
+
+.start-content p {
+  color: #c8bea9;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin: 18px 0;
+}
+
+.start-overlay.hidden {
+  display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+  .topbar {
+    padding: 15px 4%;
+  }
+
+  .institute {
+    display: none;
+  }
+
+  .team {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .member {
+    padding: 12px 5px;
+  }
+
+  .scene {
+    padding: 100px 5% 100px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .project-name {
+    letter-spacing: 3px;
+  }
+
+  .pillars div {
+    padding: 12px 16px;
+  }
+
+  .scene-number {
+    bottom: 70px;
+  }
+
+  .controls {
+    bottom: 13px;
+    gap: 7px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
-
+<div class="background"></div>
 <div class="grain"></div>
-<div class="topbar">
+<div class="vignette"></div>
+
+<!-- MUSIC: KEEP bgm.mp3 IN THE SAME FOLDER -->
+<audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
+
+<header class="topbar">
   <div class="brand">NIT <span>✦</span></div>
-  <div>NEHRU INSTITUTE OF TECHNOLOGY</div>
-  <button id="musicBtn" onclick="toggleMusic()">♫ MUSIC OFF</button>
-</div>
+  <div class="institute">NEHRU INSTITUTE OF TECHNOLOGY</div>
+  <button class="music-button" id="musicButton" onclick="toggleMusic()">♫ MUSIC OFF</button>
+</header>
 
 <main id="presentation">
 
+<!-- SCENE 1: PRINCIPAL WELCOME -->
 <section class="scene active">
   <div class="scene-content">
     <p class="eyebrow">NEHRU INSTITUTE OF TECHNOLOGY PRESENTS</p>
     <div class="ornament">✦ ━━━━━━━━━ ✦</div>
-    <p class="small">WITH GREAT RESPECT AND HONOUR</p>
+    <p class="small-text">WITH GREAT RESPECT AND HONOUR</p>
+
     <h1>WELCOME</h1>
     <h2>Dr. M. Sivaraja</h2>
+
     <p class="gold-text">PRINCIPAL · NEHRU INSTITUTE OF TECHNOLOGY</p>
-    <p class="description">A special presentation celebrating the heritage, language and timeless identity of the Tamils.</p>
+
+    <p class="description">
+      A special presentation celebrating the heritage,
+      language and timeless identity of the Tamils.
+    </p>
   </div>
   <div class="scene-number">01 / 06</div>
 </section>
 
+<!-- SCENE 2: PROJECT REVEAL -->
 <section class="scene">
   <div class="scene-content">
     <p class="eyebrow">A JOURNEY THROUGH TIME</p>
+
+    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
+
     <p class="tamil">தமிழர் மரபு</p>
     <h1 class="project-name">GURUKULAM</h1>
+
     <p class="gold-text">HERITAGE OF TAMILS</p>
+
     <div class="ornament">✦ ━━━━━━━━━ ✦</div>
-    <p class="description">Where ancient wisdom meets modern technology.</p>
+
+    <p class="description">
+      Where ancient wisdom meets modern technology.
+      A digital journey into the civilisation of the Tamils.
+    </p>
   </div>
   <div class="scene-number">02 / 06</div>
 </section>
 
+<!-- SCENE 3: PROJECT VISION -->
 <section class="scene">
   <div class="scene-content">
     <p class="eyebrow">THE PROJECT VISION</p>
-    <h1>OUR HERITAGE.<br><span>OUR IDENTITY.</span></h1>
-    <p class="description">An interactive digital learning experience dedicated to exploring Tamil language, history, literature, traditions and civilisation.</p>
+
+    <h1>OUR HERITAGE.</h1>
+    <h1 style="color:var(--gold)">OUR IDENTITY.</h1>
+
+    <p class="description">
+      An interactive digital learning experience dedicated
+      to exploring Tamil language, history, literature,
+      traditions and civilisation.
+    </p>
+
     <div class="pillars">
       <div>தமிழ் மொழி</div>
       <div>வரலாறு</div>
@@ -61,67 +581,313 @@
   <div class="scene-number">03 / 06</div>
 </section>
 
+<!-- SCENE 4: FACULTY -->
 <section class="scene">
   <div class="scene-content">
     <p class="eyebrow">WITH SINCERE GRATITUDE</p>
-    <h1>ACKNOWLEDGEMENTS</h1>
+
+    <h1 style="font-size:clamp(35px,6vw,70px)">ACKNOWLEDGEMENTS</h1>
+
     <div class="credits">
-      <div><small>PRINCIPAL</small><h2>Dr. M. Sivaraja</h2></div>
-      <div><small>HEAD OF THE DEPARTMENT</small><h2>Dr. K. Parimala Gandhi</h2></div>
-      <div><small>FACULTY GUIDE</small><h2>Dr. Prabhakaran</h2></div>
+      <div class="credit-item">
+        <small>PRINCIPAL</small>
+        <h2>Dr. M. Sivaraja</h2>
+      </div>
+
+      <div class="credit-item">
+        <small>HEAD OF THE DEPARTMENT</small>
+        <h2>Dr. K. Parimala Gandhi</h2>
+      </div>
+
+      <div class="credit-item">
+        <small>FACULTY GUIDE</small>
+        <h2>Dr. Prabhakaran</h2>
+      </div>
     </div>
   </div>
   <div class="scene-number">04 / 06</div>
 </section>
 
+<!-- SCENE 5: CYBER DEMONS -->
 <section class="scene">
   <div class="scene-content">
-    <p class="eyebrow">THE TEAM BEHIND THE VISION</p>
+    <p class="eyebrow">THE PEOPLE BEHIND THE VISION</p>
+
     <h1 class="project-name">CYBER DEMONS</h1>
+
+    <p class="gold-text">PROJECT DEVELOPMENT TEAM</p>
+
     <div class="team">
-      <div>Ezhilan S <small>721026205009</small></div>
-      <div>Janani A <small>721026205014</small></div>
-      <div>Kayal E <small>721026205017</small></div>
-      <div>Maha Shakthi M <small>721026205020</small></div>
-      <div>Radhipriya K <small>721026205029</small></div>
-      <div>Sabarish P <small>721026205032</small></div>
+      <div class="member">
+        <span class="member-number">01</span>
+        <h3>Ezhilan S</h3>
+        <small>721026205009</small>
+      </div>
+
+      <div class="member">
+        <span class="member-number">02</span>
+        <h3>Janani A</h3>
+        <small>721026205014</small>
+      </div>
+
+      <div class="member">
+        <span class="member-number">03</span>
+        <h3>Kayal E</h3>
+        <small>721026205017</small>
+      </div>
+
+      <div class="member">
+        <span class="member-number">04</span>
+        <h3>Maha Shakthi M</h3>
+        <small>721026205020</small>
+      </div>
+
+      <div class="member">
+        <span class="member-number">05</span>
+        <h3>Radhipriya K</h3>
+        <small>721026205029</small>
+      </div>
+
+      <div class="member">
+        <span class="member-number">06</span>
+        <h3>Sabarish P</h3>
+        <small>721026205032</small>
+      </div>
     </div>
-    <p class="gold-text developer">DESIGNED & DEVELOPED BY SABARISH P · B.TECH IT</p>
+
+    <p class="developer">
+      DESIGNED & DEVELOPED BY SABARISH P<br>
+      B.TECH INFORMATION TECHNOLOGY
+    </p>
   </div>
   <div class="scene-number">05 / 06</div>
 </section>
 
-<section class="scene final-scene">
+<!-- SCENE 6: FINAL LAUNCH -->
+<section class="scene">
   <div class="scene-content">
     <p class="eyebrow">THE JOURNEY BEGINS</p>
+
     <p class="tamil">தமிழர் மரபு</p>
+
     <h1 class="project-name">GURUKULAM</h1>
-    <p class="gold-text">PRESERVING THE PAST. INSPIRING THE FUTURE.</p>
-    <button class="launch-btn" onclick="launchProject()">ENTER GURUKULAM ↗</button>
-    <p class="description">U23HS102 · NEHRU INSTITUTE OF TECHNOLOGY</p>
+
+    <p class="gold-text">
+      PRESERVING THE PAST. INSPIRING THE FUTURE.
+    </p>
+
+    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
+
+    <button class="launch-button" onclick="launchProject()">
+      ENTER GURUKULAM ↗
+    </button>
+
+    <p class="footer">
+      U23HS102 · NEHRU INSTITUTE OF TECHNOLOGY
+    </p>
   </div>
   <div class="scene-number">06 / 06</div>
 </section>
 
 </main>
 
+<!-- PRESENTATION CONTROLS -->
 <div class="controls">
-  <button onclick="previousScene()">←</button>
-  <div class="progress-track"><div id="progress"></div></div>
+  <button class="control-button" onclick="previousScene()">←</button>
+
+  <div class="progress-track">
+    <div id="progress"></div>
+  </div>
+
   <span id="counter">01 / 06</span>
-  <button onclick="nextScene()">→</button>
-  <button onclick="toggleFullscreen()">⛶</button>
+
+  <button class="control-button" onclick="nextScene()">→</button>
+
+  <button class="control-button" onclick="toggleFullscreen()">⛶</button>
 </div>
 
+<!-- START PRESENTATION -->
 <div class="start-overlay" id="startOverlay">
-  <div>
+  <div class="start-content">
     <p class="eyebrow">A CINEMATIC PRESENTATION</p>
+
     <h1>GURUKULAM</h1>
+
+    <p>HERITAGE OF TAMILS</p>
+
+    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
+
     <p>Press below to begin the experience</p>
-    <button class="launch-btn" onclick="startPresentation()">START PRESENTATION ▶</button>
+
+    <button class="launch-button" onclick="startPresentation()">
+      START PRESENTATION ▶
+    </button>
   </div>
 </div>
 
-<script src="script.js"></script>
+<script>
+const scenes = Array.from(document.querySelectorAll(".scene"));
+const bgm = document.getElementById("bgm");
+const overlay = document.getElementById("startOverlay");
+const progress = document.getElementById("progress");
+const counter = document.getElementById("counter");
+const musicButton = document.getElementById("musicButton");
+
+const DURATION = 7000;
+
+let current = 0;
+let started = false;
+let timer = null;
+let animationFrame = null;
+let sceneStart = 0;
+
+function updateCounter() {
+  counter.textContent =
+    String(current + 1).padStart(2, "0") +
+    " / " +
+    String(scenes.length).padStart(2, "0");
+}
+
+function showScene(index) {
+  scenes[current].classList.remove("active");
+
+  current = (index + scenes.length) % scenes.length;
+
+  scenes[current].classList.add("active");
+
+  progress.style.width = "0%";
+  updateCounter();
+
+  resetTimer();
+}
+
+function nextScene() {
+  showScene(current + 1);
+}
+
+function previousScene() {
+  showScene(current - 1);
+}
+
+function stopTimer() {
+  clearTimeout(timer);
+  cancelAnimationFrame(animationFrame);
+}
+
+function progressLoop() {
+  if (!started || document.hidden) return;
+
+  const elapsed = performance.now() - sceneStart;
+  const percentage = Math.min(100, elapsed / DURATION * 100);
+
+  progress.style.width = percentage + "%";
+
+  if (elapsed >= DURATION) {
+    nextScene();
+    return;
+  }
+
+  animationFrame = requestAnimationFrame(progressLoop);
+}
+
+function resetTimer() {
+  stopTimer();
+
+  if (!started) return;
+
+  sceneStart = performance.now();
+
+  timer = setTimeout(() => {
+    nextScene();
+  }, DURATION);
+
+  animationFrame = requestAnimationFrame(progressLoop);
+}
+
+async function startPresentation() {
+  if (started) return;
+
+  started = true;
+  overlay.classList.add("hidden");
+
+  try {
+    bgm.volume = 0.65;
+    await bgm.play();
+    musicButton.textContent = "♫ MUSIC ON";
+  } catch (error) {
+    musicButton.textContent = "♫ MUSIC OFF";
+    console.warn("Music could not start:", error);
+  }
+
+  resetTimer();
+}
+
+async function toggleMusic() {
+  if (bgm.paused) {
+    try {
+      await bgm.play();
+      musicButton.textContent = "♫ MUSIC ON";
+    } catch (error) {
+      musicButton.textContent = "♫ MUSIC OFF";
+      alert("Unable to play music. Please check that bgm.mp3 exists.");
+    }
+  } else {
+    bgm.pause();
+    musicButton.textContent = "♫ MUSIC OFF";
+  }
+}
+
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.warn("Fullscreen unavailable:", error);
+  }
+}
+
+function launchProject() {
+  window.open(
+    "https://ssabareesh925-code.github.io/guru-kulam/",
+    "_blank"
+  );
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key.toLowerCase() === "f" && !event.repeat) {
+    event.preventDefault();
+    toggleFullscreen();
+  }
+
+  if (event.key === "ArrowRight") {
+    nextScene();
+  }
+
+  if (event.key === "ArrowLeft") {
+    previousScene();
+  }
+
+  if (event.code === "Space" && started) {
+    event.preventDefault();
+    toggleMusic();
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopTimer();
+  } else if (started) {
+    resetTimer();
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  // Fullscreen state is controlled by the browser.
+});
+</script>
+
 </body>
 </html>
